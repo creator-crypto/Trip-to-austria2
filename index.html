@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servus Austria | An Alpine & Imperial Journey</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --austria-red: #ED2939;
+            --austria-dark-red: #B81D2A;
+            --alpine-white: #FFFFFF;
+            --snow-tint: #F8F9FA;
+            --charcoal: #1E242B;
+            --slate: #5A6577;
+            --imperial-gold: #D4AF37;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--charcoal);
+            background-color: var(--snow-tint);
+            /* Subtle Alpine geometric & flag-inspired background pattern */
+            background-image: 
+                radial-gradient(circle at 100% 0%, rgba(237, 41, 57, 0.06) 0%, transparent 40%),
+                radial-gradient(circle at 0% 100%, rgba(237, 41, 57, 0.06) 0%, transparent 40%);
+            line-height: 1.6;
+        }
+
+        /* Austrian Flag Top Ribbon */
+        .flag-ribbon {
+            height: 9px;
+            width: 100%;
+            background: linear-gradient(
+                to bottom,
+                var(--austria-red) 0%,
+                var(--austria-red) 33.3%,
+                var(--alpine-white) 33.3%,
+                var(--alpine-white) 66.6%,
+                var(--austria-red) 66.6%,
+                var(--austria-red) 100%
+            );
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Navigation */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #EAECEF;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--austria-red);
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--charcoal);
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--charcoal);
+            font-weight: 600;
+            margin-left: 2rem;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--austria-red);
+        }
+
+        /* Hero Section with Alpine Theme Background */
+        .hero {
+            position: relative;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--alpine-white);
+            background: 
+                linear-gradient(135deg, rgba(184, 29, 42, 0.78), rgba(30, 36, 43, 0.85)),
+                url('https://unsplash.com') center/cover no-repeat;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.5rem, 5vw, 4.2rem);
+            line-height: 1.15;
+            margin-bottom: 1.2rem;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #F0F2F5;
+            margin-bottom: 2rem;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--austria-red);
+            color: var(--alpine-white);
+            padding: 1rem 2.2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            border: 2px solid var(--austria-red);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            border-color: var(--alpine-white);
+        }
+
+        /* Section Containers */
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.3rem;
+            color: var(--charcoal);
+            margin-bottom: 0.8rem;
+        }
+
+        .divider {
+            width: 70px;
+            height: 4px;
+            background: var(--austria-red);
+            margin: 0 auto 1rem auto;
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            color: var(--slate);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Itinerary Cards */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--alpine-white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            border-top: 4px solid var(--austria-red);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+        }
+
+        .card-img {
+            height: 210px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 1.8rem;
+        }
+
+        .day-tag {
+            color: var(--austria-red);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .card h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .card p {
+            color: var(--slate);
+            font-size: 0.95rem;
+        }
+
+        /* Cultural Highlights Banner */
+        .culture-band {
+            background-color: var(--austria-red);
+            color: var(--alpine-white);
+            padding: 4.5rem 2rem;
+            position: relative;
+        }
+
+        .culture-grid {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2.5rem;
+            text-align: center;
+        }
+
+        .culture-item h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.6rem;
+            color: var(--alpine-white);
+        }
+
+        .culture-item p {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .culture-icon {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        /* Practical Tips Box */
+        .tips-box {
+            background: var(--alpine-white);
+            border-radius: 12px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-left: 6px solid var(--imperial-gold);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .tip h4 {
+            color: var(--austria-red);
+            margin-bottom: 0.4rem;
+            font-size: 1.1rem;
+        }
+
+        .tip p {
+            color: var(--slate);
+            font-size: 0.92rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--charcoal);
+            color: #A0AAB8;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        footer strong {
+            color: var(--alpine-white);
+        }
+
+        @media (max-width: 768px) {
+            nav { display: none; }
+            .tips-box { padding: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Austrian Red-White-Red Flag Top Border -->
+    <div class="flag-ribbon"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">🇦🇹 SERVUS <span>AUSTRIA</span></div>
+        <nav>
+            <a href="#itinerary">Itinerary</a>
+            <a href="#culture">Culture & Taste</a>
+            <a href="#tips">Travel Tips</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="badge">7-Day Alpine & Imperial Expedition</span>
+            <h1>Where Imperial Palaces Meet the Alps</h1>
+            <p>Experience the symphony of Austria—from the grand coffeehouses of Vienna and Mozart’s Baroque Salzburg to the mirror-like waters of Hallstatt.</p>
+            <a href="#itinerary" class="btn-primary">Explore the Route</a>
+        </div>
+    </section>
+
+    <!-- Itinerary Section -->
+    <section id="itinerary" class="container">
+        <div class="section-header">
+            <h2>The Grand Austrian Route</h2>
+            <div class="divider"></div>
